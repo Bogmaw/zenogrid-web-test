@@ -65,15 +65,8 @@
     if (reduceMotion.matches) return;
 
     var vh = window.innerHeight;
-    var progress;
-    if (mobile.matches) {
-      // 모바일: 캐릭터가 텍스트 아래에 있으므로 캐릭터 영역이 화면 위로 빠져나갈 때 사라짐
-      var sr = chars.getBoundingClientRect();
-      progress = Math.max(0, Math.min(1, (-sr.top - sr.height * 0.25) / (sr.height * 0.6)));
-    } else {
-      var fadeDistance = hero.offsetHeight * 0.72;
-      progress = Math.max(0, Math.min(1, (window.scrollY - 60) / fadeDistance));
-    }
+    var fadeDistance = hero.offsetHeight * 0.72;
+    var progress = Math.max(0, Math.min(1, (window.scrollY - 60) / fadeDistance));
     chars.style.opacity = (1 - progress).toFixed(3);
     chars.style.filter = progress > 0 ? 'blur(' + (progress * 20).toFixed(2) + 'px)' : '';
 
