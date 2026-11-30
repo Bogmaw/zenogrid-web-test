@@ -8,7 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
+  <script>
+    (function (d) {
+      d.className = d.className.replace('no-js', 'js');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('page-ready'); }); });
+    })(document.documentElement);
+  </script>
 </head>
 <body>
 
@@ -17,13 +23,16 @@
     <a class="nav__logo" href="#hero" aria-label="ZENOGRID 메인으로">
       <img src="assets/logo.png" alt="ZENOGRID" width="206" height="20" />
     </a>
-    <nav class="nav__links" aria-label="주요 메뉴">
+    <nav class="nav__links" id="nav-links" aria-label="주요 메뉴">
       <a class="is-active" href="#hero">MAIN</a>
       <a href="#company">COMPANY</a>
       <a href="#values">VALUES</a>
       <a href="#business">BUSINESS</a>
       <a href="#contact">CONTACT</a>
     </nav>
+    <button class="nav__toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span>
+    </button>
   </header>
 
   <main>
@@ -31,8 +40,10 @@
     <section class="hero" id="hero">
       <div class="hero__stage" aria-hidden="true">
         <div class="hero__glow"><img src="assets/glow.svg" alt="" /></div>
-        <div class="hero__char hero__char--male"><img src="assets/ch2.png" alt="" /></div>
-        <div class="hero__char hero__char--female"><img src="assets/ch1.png" alt="" /></div>
+        <div class="hero__chars">
+          <div class="hero__char hero__char--male"><img src="assets/ch2.png" alt="" /></div>
+          <div class="hero__char hero__char--female"><img src="assets/ch1.png" alt="" /></div>
+        </div>
       </div>
       <div class="hero__contrast" aria-hidden="true"></div>
 
@@ -40,7 +51,7 @@
         <p class="eyebrow eyebrow--wide reveal">BEYOND THE WORLD YOU KNOW</p>
         <h1 class="hero__title reveal r1">Build Worlds<br />Connect Players</h1>
         <p class="hero__lead reveal r2">세계를 연결하는<br />MMORPG 개발사, 제노그리드</p>
-        <p class="hero__body reveal r3">제노그리드는 함께하는 플레이의 가치를 믿습니다.<br />몰입할 수 있는 세계와 사람을 연결하는 기술을 바탕으로,<br />글로벌 플레이어를 위한 MMORPG 경험을 만들어갑니다.</p>
+        <p class="hero__body reveal r3">제노그리드는 함께하는 플레이의 가치를 믿습니다.<br /> 몰입할 수 있는 세계와 사람을 연결하는 기술을 바탕으로,<br /> 글로벌 플레이어를 위한 MMORPG 경험을 만들어갑니다.</p>
         <p class="hero__note reveal r3">우리는 전 세계 플레이어가 함께 살아가는 세계를 만듭니다.</p>
       </div>
     </section>
@@ -68,7 +79,7 @@
       <p class="eyebrow reveal">OUR VALUES</p>
       <div class="values__header">
         <h2 class="h-xl values__heading reveal">하나의 세계.<br />무한한 가능성.</h2>
-        <p class="values__sub reveal r1">우리가 만드는 모든 경험의 중심에는<br />연결, 몰입, 그리고 기술이 있습니다.</p>
+        <p class="values__sub reveal r1">우리가 만드는 모든 경험의 중심에는<br /> 연결, 몰입, 그리고 기술이 있습니다.</p>
       </div>
       <div class="hairline"></div>
       <div class="values__cards">
@@ -101,7 +112,7 @@
       <p class="eyebrow reveal">BUSINESS &amp; DEVELOPMENT</p>
       <div class="business__intro">
         <h2 class="business__heading reveal">세계의 설계부터,<br />플레이어의 연결까지.</h2>
-        <p class="business__sub reveal r1">장르에 대한 집중과 장기적인 서비스 관점으로<br />제노그리드가 지향하는 개발 방향을 소개합니다.</p>
+        <p class="business__sub reveal r1">장르에 대한 집중과 장기적인 서비스 관점으로<br /> 제노그리드가 지향하는 개발 방향을 소개합니다.</p>
       </div>
       <div class="hairline"></div>
       <div class="brow reveal">
@@ -189,7 +200,7 @@
   </footer>
 
   <script src="js/lenis.min.js" defer></script>
-  <script src="js/main.js?v=2" defer></script>
+  <script src="js/main.js?v=3" defer></script>
 
 </body>
 </html>

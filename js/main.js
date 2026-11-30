@@ -1,12 +1,8 @@
 /* ZENOGRID — 인터랙션/애니메이션 (Figma Make: ZENOGRID_WEB_MAKE 이식) */
 (function () {
   'use strict';
-  document.documentElement.classList.remove('no-js');
-
-  // 첫 프레임 이후 히어로 등장 애니메이션 시작
-  window.requestAnimationFrame(function () {
-    document.body.classList.add('page-ready');
-  });
+  // (no-js 제거와 히어로 등장 트리거는 <head> 인라인 스크립트에서 처리)
+  var mobile = window.matchMedia('(max-width: 720px)');
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var hasIO = 'IntersectionObserver' in window;
@@ -59,7 +55,7 @@
 
   // 스크롤에 따라 히어로 캐릭터 페이드/블러 아웃, About 배경 페이드/선명해짐
   var hero = document.getElementById('hero');
-  var chars = document.querySelectorAll('.hero__char');
+  var chars = document.querySelector('.hero__chars');
   var about = document.getElementById('company');
   var aboutBg = document.querySelector('.about__bg');
   var ticking = false;
@@ -69,14 +65,17 @@
     if (reduceMotion.matches) return;
 
     var vh = window.innerHeight;
-    var fadeDistance = hero.offsetHeight * 0.72;
-    var progress = Math.max(0, Math.min(1, (window.scrollY - 60) / fadeDistance));
-    var opacity = (1 - progress).toFixed(3);
-    var blur = (progress * 20).toFixed(2) + 'px';
-    chars.forEach(function (c) {
-      c.style.setProperty('--hero-opacity', opacity);
-      c.style.setProperty('--hero-blur', blur);
-    });
+    var progress;
+    if (mobile.matches) {
+      // 모바일: 캐릭터가 텍스트 아래에 있으므로 캐릭터 영역이 화면 위로 빠져나갈 때 사라짐
+      var sr = chars.getBoundingClientRect();
+      progress = Math.max(0, Math.min(1, (-sr.top - sr.height * 0.25) / (sr.height * 0.6)));
+    } else {
+      var fadeDistance = hero.offsetHeight * 0.72;
+      progress = Math.max(0, Math.min(1, (window.scrollY - 60) / fadeDistance));
+    }
+    chars.style.opacity = (1 - progress).toFixed(3);
+    chars.style.filter = progress > 0 ? 'blur(' + (progress * 20).toFixed(2) + 'px)' : '';
 
     var rect = about.getBoundingClientRect();
     var range = Math.min(vh * 0.45, Math.max(180, rect.height * 0.5));
@@ -108,18 +107,31 @@
     window.requestAnimationFrame(raf);
   }
 
+  // 모바일 메뉴 열기/닫기
+  var toggle = document.querySelector('.nav__toggle');
+  var setMenu = function (open) {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    if (lenis) { open ? lenis.stop() : lenis.start(); }
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  };
+  toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+  mobile.addEventListener('change', function () { setMenu(false); });
+
   // 메뉴/로고/맨 위로 링크: 부드러운 이동
   document.querySelectorAll('a[href^="#"]').forEach(function (link) {
     link.addEventListener('click', function (event) {
       var target = document.querySelector(link.getAttribute('href'));
       if (!target) return;
       event.preventDefault();
+      if (nav.classList.contains('is-open')) setMenu(false);
       if (link.parentElement.classList.contains('nav__links')) {
         links.forEach(function (item) { item.classList.toggle('is-active', item === link); });
       }
       // 스크롤 후 내비가 컴팩트(72px)해지므로 그 높이 기준으로 위치 계산
       var top = target.id === 'hero' ? 0
-        : Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - 72));
+        : Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - (mobile.matches ? 64 : 72)));
       if (lenis) {
         lenis.scrollTo(top, { duration: 1.15 });
       } else {
